@@ -1,0 +1,62 @@
+[
+  {
+    "fullName": "Ahmed Alaa",
+    "age": 1,
+    "email": "ahmed@gmail.com",
+    "enrolledClass": "React"
+  },
+  {
+    "fullName": "Mohamed Fouad",
+    "age": 2,
+    "email": "fouad@gmail.com",
+    "enrolledClass": "Angular"
+  },
+  {
+    "fullName": "Sara Ali",
+    "age": 3,
+    "email": "sara@gmail.com",
+    "enrolledClass": "Vue"
+  },
+  {
+    "fullName": "Omar Hassan",
+    "age": 4,
+    "email": "omar@gmail.com",
+    "enrolledClass": "React"
+  },
+  {
+    "fullName": "Mona Adel",
+    "age": 5,
+    "email": "mona@gmail.com",
+    "enrolledClass": "NodeJS"
+  },
+  {
+    "fullName": "Youssef Kamal",
+    "age": 6,
+    "email": "youssef@gmail.com",
+    "enrolledClass": "Next.js"
+  },
+  {
+    "fullName": "Nour Tarek",
+    "age": 7,
+    "email": "nour@gmail.com",
+    "enrolledClass": "React"
+  },
+  {
+    "fullName": "Hany Samir",
+    "age": 8,
+    "email": "hany@gmail.com",
+    "enrolledClass": "TypeScript"
+  },
+  {
+    "fullName": "Dina Mahmoud",
+    "age": 9,
+    "email": "dina@gmail.com",
+    "enrolledClass": "Vue"
+  },
+  {
+    "fullName": "Khaled Mostafa",
+    "age": 10,
+    "email": "khaled@gmail.com",
+    "enrolledClass": "Angular"
+  }
+]
