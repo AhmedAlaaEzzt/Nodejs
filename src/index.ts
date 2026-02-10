@@ -1,11 +1,12 @@
 import express from "express";
 import mongoose from "mongoose";
+import { studentModel } from "./models/student.js";
 
 const app = express();
 const port = 5000;
 
 mongoose
-  .connect("mongodb://localhost:27017/students")
+  .connect("mongodb://localhost:27017/school")
   .then(() => {
     console.log("Connected to MongoDB");
   })
@@ -13,21 +14,8 @@ mongoose
     console.log(err);
   });
 
-app.get("/students", (req, res) => {
-  const students = [
-    {
-      fullName: "Ahmed Alaa",
-      age: 1,
-      email: "ahmed@gmail.com",
-      enrolledClass: "React",
-    },
-    {
-      fullName: "Mohamed Fouad",
-      age: 2,
-      email: "fouad@gmail.com",
-      enrolledClass: "Angular",
-    },
-  ];
+app.get("/students", async (req, res) => {
+  const students = await studentModel.find();
   res.status(200).send(students);
 });
 
