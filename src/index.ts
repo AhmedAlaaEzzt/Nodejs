@@ -19,6 +19,15 @@ app.get("/students", async (req, res) => {
   res.status(200).send(students);
 });
 
+app.get("/students/:id", async (req, res) => {
+  const id = req.params.id;
+  const student = await studentModel.findById(id);
+  if (!student) {
+    res.status(404);
+  }
+  res.send(student);
+});
+
 app.listen(port, () => {
   console.log(`The server is running on port:${port}`);
 });
