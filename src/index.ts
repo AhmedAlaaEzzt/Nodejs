@@ -50,6 +50,17 @@ app.put("/students/:id", async (req, res) => {
   res.send(student);
 });
 
+app.delete("/students/:id", async (req, res) => {
+  const id = req.params.id;
+  const student = await studentModel.findByIdAndDelete(id);
+
+  if (!student) {
+    return res.status(404).send("Student not found");
+  }
+
+  res.send("Student deleted successfully");
+});
+
 app.listen(port, () => {
   console.log(`The server is running on port:${port}`);
 });
