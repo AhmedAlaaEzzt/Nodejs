@@ -36,6 +36,20 @@ app.post("/students", async (req, res) => {
   res.status(201).send(newStudent);
 });
 
+app.put("/students/:id", async (req, res) => {
+  const id = req.params.id;
+  const data = req.body;
+  const student = await studentModel.findByIdAndUpdate(id, data, {
+    returnDocument: "after",
+  });
+
+  if (!student) {
+    return res.status(404).send("Student not found");
+  }
+
+  res.send(student);
+});
+
 app.listen(port, () => {
   console.log(`The server is running on port:${port}`);
 });
