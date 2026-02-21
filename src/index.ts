@@ -1,7 +1,6 @@
 import express from "express";
 import mongoose from "mongoose";
-import { studentModel } from "./models/student.js";
-
+import studentRouter from "./routers/students.js";
 const app = express();
 const port = 5000;
 
@@ -16,50 +15,7 @@ mongoose
     console.log(err);
   });
 
-app.get("/students", async (req, res) => {
-  const students = await studentModel.find();
-  res.status(200).send(students);
-});
-
-app.get("/students/:id", async (req, res) => {
-  const id = req.params.id;
-  const student = await studentModel.findById(id);
-  if (!student) {
-    res.status(404);
-  }
-  res.send(student);
-});
-
-app.post("/students", async (req, res) => {
-  const data = req.body;
-  const newStudent = await studentModel.create(data);
-  res.status(201).send(newStudent);
-});
-
-app.put("/students/:id", async (req, res) => {
-  const id = req.params.id;
-  const data = req.body;
-  const student = await studentModel.findByIdAndUpdate(id, data, {
-    returnDocument: "after",
-  });
-
-  if (!student) {
-    return res.status(404).send("Student not found");
-  }
-
-  res.send(student);
-});
-
-app.delete("/students/:id", async (req, res) => {
-  const id = req.params.id;
-  const student = await studentModel.findByIdAndDelete(id);
-
-  if (!student) {
-    return res.status(404).send("Student not found");
-  }
-
-  res.send("Student deleted successfully");
-});
+app.use("/students", studentRouter);
 
 app.listen(port, () => {
   console.log(`The server is running on port:${port}`);
