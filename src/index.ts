@@ -5,6 +5,8 @@ import { studentModel } from "./models/student.js";
 const app = express();
 const port = 5000;
 
+app.use(express.json());
+
 mongoose
   .connect("mongodb://localhost:27017/school")
   .then(() => {
@@ -26,6 +28,12 @@ app.get("/students/:id", async (req, res) => {
     res.status(404);
   }
   res.send(student);
+});
+
+app.post("/students", async (req, res) => {
+  const data = req.body;
+  const newStudent = await studentModel.create(data);
+  res.status(201).send(newStudent);
 });
 
 app.listen(port, () => {
