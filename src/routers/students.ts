@@ -12,7 +12,7 @@ router.get("/:id", async (req, res) => {
   const id = req.params.id;
   const student = await studentModel.findById(id);
   if (!student) {
-    res.status(404);
+    return res.status(404).send("Student not found");
   }
   res.send(student);
 });
